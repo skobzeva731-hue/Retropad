@@ -27,6 +27,23 @@ jobs:
           mkdir -p project
           unzip -q RetroPad_Android_Starter.zip -d project
 
+      - name: Set Java and Kotlin target to 17
+        run: |
+          for module in phone tv; do
+            cat >> "project/$module/build.gradle.kts" <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+          done
+
       - name: Build phone and TV debug APKs
         run: |
           gradle -p project :phone:assembleDebug :tv:assembleDebug
